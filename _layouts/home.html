@@ -1,0 +1,75 @@
+---
+layout: default
+---
+{%- assign cv = site.data.cv -%}
+<section class="hero">
+  <div class="container hero-inner">
+    <img class="avatar" src="{{ cv.photo | relative_url }}" alt="{{ cv.name }}" width="168" height="168">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>{{ cv.location }}</p>
+      <h1>{{ cv.name }}</h1>
+      <p class="hero-role">{{ cv.role }}</p>
+      <p class="lead">{{ cv.tagline }}</p>
+      {%- include contact-buttons.html -%}
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="stats">
+    {%- for h in cv.highlights -%}
+    <div class="stat"><span class="stat-value">{{ h.value }}</span><span class="stat-label">{{ h.label }}</span></div>
+    {%- endfor -%}
+  </div>
+</section>
+
+<section class="container section" id="apps">
+  <div class="section-head">
+    <h2>Apps I've built &amp; shipped</h2>
+  </div>
+  <p class="section-sub">Independent products, designed, built and released end to end on the App Store.</p>
+  <div class="apps">
+    {%- for p in cv.projects -%}
+    {%- include app-card.html app=p -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>Recent experience</h2>
+    <a class="more" href="{{ '/about.html' | relative_url }}">Full experience →</a>
+  </div>
+  <div class="cards cards-2">
+    {%- for job in cv.experience limit: 2 -%}
+    <article class="card">
+      <p class="meta">{{ job.period }}</p>
+      <h3>{{ job.company }}</h3>
+      <p class="card-role">{{ job.role }}</p>
+      <p>{{ job.bullets.first }}</p>
+    </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+<section class="container section">
+  <h2>Stack</h2>
+  <div class="skills">
+    {%- for s in cv.skills -%}
+    <div class="skill-group">
+      <h3>{{ s.group }}</h3>
+      <div class="tags">{% for i in s.items %}<span class="tag">{{ i }}</span>{% endfor %}</div>
+    </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>Writing</h2>
+    <a class="more" href="{{ '/blog.html' | relative_url }}">All posts →</a>
+  </div>
+  {%- if content != "" -%}<div class="prose intro">{{ content }}</div>{%- endif -%}
+  {%- assign latest = site.posts | slice: 0, 4 -%}
+  {%- include post-list.html posts=latest -%}
+</section>

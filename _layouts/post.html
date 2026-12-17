@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="container narrow post">
+  <a class="back" href="{{ '/blog.html' | relative_url }}">← All posts</a>
+  <header class="post-header">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+    <h1>{{ page.title | escape }}</h1>
+    {%- if page.tags.size > 0 -%}
+    <div class="tags">{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+    {%- endif -%}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

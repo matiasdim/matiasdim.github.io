@@ -1,0 +1,137 @@
+name: "Matías Gil-Echavarría"
+role: "Senior iOS Engineer & Team Lead"
+location: "Remote · Colombia"
+email: "matiasdim3@gmail.com"
+linkedin: "https://linkedin.com/in/matiasdim"
+github: "https://github.com/matiasdim"
+cv_pdf: "/assets/Matias-Gil-CV.pdf"
+photo: "/assets/images/profile.jpg"
+tagline: >-
+  13+ years building iOS apps that ship. I lead teams, keep codebases clean,
+  and work with an AI-first workflow while owning architecture, quality and delivery.
+summary: >-
+  Senior iOS Engineer with over 13 years of experience and proven leadership guiding
+  teams, overseeing feature development and keeping high quality standards. Background
+  in backend (Ruby on Rails) from earlier in my career. I build maintainable, scalable
+  systems and collaborate closely with product, design, QA and backend. Today I also work
+  with an AI-first workflow: agentic coding with Claude, parallel AI agents and custom
+  skills, while keeping ownership of architecture, code quality and delivery.
+
+highlights:
+  - value: "13+"
+    label: "years shipping iOS apps"
+  - value: "Amex"
+    label: "Travel app built from scratch, live on the U.S. App Store"
+  - value: "2"
+    label: "digital banking projects led in Latin America"
+  - value: "MSc"
+    label: "Outstanding Master's Project award, GVSU"
+
+experience:
+  - role: "Team Lead, Senior iOS Developer"
+    company: "American Express"
+    via: "Staff Augmentation · Arionkoder"
+    period: "2024 – Present"
+    location: "Remote"
+    bullets:
+      - "Leading an iOS squad that built from scratch the American Express travel app for U.S. card members, now live on the U.S. App Store, well received by users and featured in several business publications."
+      - "Driving internal technical initiatives so the team follows best practices and keeps a clean, high-quality codebase."
+      - "Mentoring the team and promoting effective communication for smooth delivery."
+      - "Working with product, backend, QA and design to align objectives, timelines and quality standards."
+      - "Refining product flows and UX with product and design, following Apple's Human Interface Guidelines."
+      - "Identifying technical limitations early in refinement and proposing scalable solutions."
+  - role: "Senior iOS Developer"
+    company: "Backbase"
+    via: "Staff Augmentation · Bring Global"
+    period: "2020 – 2023"
+    location: "Remote"
+    bullets:
+      - "Led the iOS team across two digital banking projects in Latin America, using Backbase's proprietary frameworks with tailored customizations."
+      - "Built full custom features from scratch for requirements beyond the base platform."
+      - "Took part in refinement, sprint planning and PR reviews, promoting clean code and architectural consistency."
+      - "Partnered with product and design to improve user flows in line with Apple's UI/UX guidelines."
+      - "Worked with product, QA, backend and design to surface technical limitations early and propose scalable solutions."
+  - role: "iOS Developer"
+    company: "Cvent"
+    via: "Staff Augmentation · Mobile Butterfly"
+    period: "2015 – 2016, 2018 – 2020"
+    location: "Remote"
+    bullets:
+      - "Developed and maintained several of Cvent's mobile apps within an agile, cross-functional team."
+      - "Followed clean code practices and took part in code reviews to keep the codebase consistent."
+      - "Worked with backend, QA, product and design to refine requirements and deliver scalable solutions."
+  - role: "Graduate Student Assistant"
+    company: "Grand Valley State University"
+    period: "2016 – 2017"
+    location: "Grand Rapids, MI"
+    bullets:
+      - "Lead Technical Developer for the Bee Informed Partnership: maintained and extended the web platform that processes hive data from beekeepers across the U.S. for nationwide scientific studies."
+      - "Built an iOS prototype to assist mite infestation testing in beehives, combining field usability with data collection."
+      - "Awarded Outstanding Master's Degree Project for its real-world impact on apiculture."
+
+projects:
+  # Para sumar una app: copia el bloque, cambia los datos.
+  # icon (opcional): PNG cuadrado en /assets/images/apps/, ej. /assets/images/apps/audivo.png
+  - name: "Audivo Reader"
+    tagline: "Turn any article into audio"
+    url: "https://apps.apple.com/us/app/audivo-reader/id6762886214"
+    status: "Live on the App Store"
+    icon: "/assets/images/apps/audivo.jpg"
+    description: "Reads web articles aloud: text extraction from any URL, Share Extension, lock screen and AirPods controls, playback resume, adjustable speed and listening history."
+    highlights: ["Designed, built and shipped solo", "iPhone · iPad · Mac · Apple Vision", "Localized into 5 languages"]
+    tags: ["Share Extension", "Multiplatform", "AI-first workflow"]
+  # - name: "Second App"
+  #   tagline: "One-line pitch"
+  #   url: "https://apps.apple.com/..."
+  #   status: "Coming soon to the App Store"
+  #   icon: ""
+  #   description: "What it does."
+  #   highlights: ["...", "..."]
+  #   tags: ["..."]
+
+skills:
+  - group: "Languages"
+    items: ["Swift", "Objective-C", "Ruby", "Python", "JavaScript"]
+  - group: "Frameworks"
+    items: ["SwiftUI", "Apple frameworks", "Ruby on Rails", "React"]
+  - group: "Practices"
+    items: ["TDD", "CI/CD", "Clean Architecture", "Design Patterns", "REST", "Clean Code"]
+  - group: "Testing & Tools"
+    items: ["XCTest", "Git", "Xcode", "Figma", "Jira"]
+  - group: "AI-Assisted Development"
+    items: ["Claude Code", "Agentic coding", "Parallel AI agents", "Custom AI skills", "Prompt & context engineering"]
+
+ai_workflow:
+  - "Ship production apps with AI pair-programming, from idea to App Store release."
+  - "Agentic coding with Claude (Claude Code) for implementation, refactors and tests."
+  - "Run parallel AI agents on separate tasks and features at the same time."
+  - "Build custom AI skills to package and reuse my own workflows."
+  - "Careful review, testing and steering of AI-generated code."
+
+leadership:
+  - "Led iOS teams within cross-functional squads with backend, QA, product and design."
+  - "Mentored junior developers and encouraged clean architecture practices."
+  - "Ran technical interviews and hiring processes to grow high-quality teams."
+  - "Championed design system consistency, improving UI quality and developer efficiency."
+  - "Facilitated agile ceremonies and sprint planning to improve delivery cadence."
+
+languages:
+  - name: "Spanish"
+    level: "Native"
+  - name: "English"
+    level: "Professional proficiency"
+  - name: "Portuguese"
+    level: "Basic"
+
+education:
+  - degree: "MSc. Computer Information Systems"
+    school: "Grand Valley State University"
+    place: "Michigan, USA"
+    period: "2016 – 2017"
+    notes:
+      - "Graduated with honors."
+      - "Outstanding Master's Degree Project award for an iOS prototype <a href=\"https://beeculture.com/the-mitecheck-app/\" target=\"_blank\" rel=\"noopener\">supporting beehive health monitoring</a>."
+  - degree: "Bachelor's Degree in Computer Engineering"
+    school: "Universidad EIA"
+    place: "Medellín, Colombia"
+    period: "2007 – 2012"

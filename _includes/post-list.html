@@ -1,0 +1,13 @@
+<ul class="post-list">
+  {%- for post in include.posts -%}
+  <li>
+    <a class="post-card" href="{{ post.url | relative_url }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+      <span class="post-title">{{ post.title | escape }}</span>
+      {%- if post.tags.size > 0 -%}
+      <span class="tags">{% for t in post.tags limit: 3 %}<span class="tag">{{ t }}</span>{% endfor %}</span>
+      {%- endif -%}
+    </a>
+  </li>
+  {%- endfor -%}
+</ul>

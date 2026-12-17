@@ -1,0 +1,12 @@
+{%- assign cv = site.data.cv -%}
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark">MG</span><span class="brand-name">{{ cv.name }}</span></a>
+    <nav class="nav-links">
+      <a href="{{ '/#apps' | relative_url }}">Apps</a>
+      <a href="{{ '/about.html' | relative_url }}" {% if page.url == '/about.html' %}aria-current="page"{% endif %}>Experience</a>
+      <a href="{{ '/blog.html' | relative_url }}" {% if page.url == '/blog.html' or page.layout == 'post' %}aria-current="page"{% endif %}>Blog</a>
+      <a class="btn btn-small" href="{{ cv.cv_pdf | relative_url }}" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>

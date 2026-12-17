@@ -1,14 +1,30 @@
 title: "Matías Gil-Echavarría"
-description: "2025 – Built with ❤️ and Markdown"
-theme: minima
-stylesheet: "/assets/css/styles.css"
-#author: "Matias Gil-Echavarría"
+tagline: "Senior iOS Engineer & Team Lead"
+description: "Senior iOS Engineer & Team Lead with 13+ years building iOS apps. Experience at American Express, Backbase and Cvent. Writing about Swift, architecture and AI-assisted development."
+url: "https://matiasgil.dev"
+lang: en
+author:
+  name: "Matías Gil-Echavarría"
 github_username: matiasdim
+social:
+  name: "Matías Gil-Echavarría"
+  links:
+    - https://linkedin.com/in/matiasdim
+    - https://github.com/matiasdim
 defaults:
   - scope:
       path: ""
     values:
-      author: "Matías"
+      image: /assets/images/profile.jpg
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
 permalink: /:year/:month/:day/:title.html
+exclude:
+  - README.md
+  - "assets/images/jean tennis.pdf"
