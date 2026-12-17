@@ -142,6 +142,7 @@ p { margin: 0 0 1em; }
 .card h3 { font-size: 1.25rem; margin-bottom: .15em; }
 .card h3 a { color: var(--text); }
 .card p:last-child { margin-bottom: 0; }
+.via { font-size: .8rem; font-weight: 500; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; vertical-align: middle; white-space: nowrap; letter-spacing: 0; }
 .card-role { font-weight: 500; color: var(--accent-text); font-size: .95rem; }
 .card > p:not(.meta):not(.card-role) { color: var(--muted); font-size: .95rem; }
 .card-accent { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 60%); }
