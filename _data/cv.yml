@@ -21,7 +21,7 @@ highlights:
   - value: "13+"
     label: "years shipping iOS apps"
   - value: "Amex"
-    label: "Travel app built from scratch, live on the U.S. App Store"
+    label: "Fortune 100 · travel app built from scratch, live on the U.S. App Store"
   - value: "2"
     label: "digital banking projects led in Latin America"
   - value: "MSc"
@@ -30,6 +30,7 @@ highlights:
 experience:
   - role: "Team Lead, Senior iOS Developer"
     company: "American Express"
+    company_note: "Fortune 100"
     via: "Arionkoder"
     period: "2024 – Present"
     location: "Remote"

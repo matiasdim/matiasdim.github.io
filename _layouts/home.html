@@ -44,7 +44,7 @@ layout: default
     {%- for job in cv.experience limit: 2 -%}
     <article class="card">
       <p class="meta">{{ job.period }}</p>
-      <h3>{{ job.company }}{% if job.via %} <span class="via">via {{ job.via }}</span>{% endif %}</h3>
+      <h3>{{ job.company }}{% if job.company_note %} <span class="via note">{{ job.company_note }}</span>{% endif %}{% if job.via %} <span class="via">via {{ job.via }}</span>{% endif %}</h3>
       <p class="card-role">{{ job.role }}</p>
       <p>{{ job.bullets.first }}</p>
     </article>
