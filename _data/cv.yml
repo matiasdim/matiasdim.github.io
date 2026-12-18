@@ -96,8 +96,8 @@ projects:
     icon: "/assets/images/apps/audivo-144.jpg"
     icon_webp: "/assets/images/apps/audivo-144.webp"
     description: "Reads web articles aloud: text extraction from any URL, Share Extension, lock screen and AirPods controls, playback resume, adjustable speed and listening history."
-    highlights: ["Designed, built and shipped solo", "iPhone · iPad · Mac · Apple Vision", "Localized into 5 languages"]
-    tags: ["Share Extension", "Multiplatform", "AI-first workflow"]
+    highlights: ["Designed, built and shipped solo", "iPhone and iPad", "Localized into 5 languages"]
+    tags: ["Share Extension", "iPhone & iPad", "AI-first workflow"]
   # - name: "Second App"
   #   tagline: "One-line pitch"
   #   url: "https://apps.apple.com/..."
