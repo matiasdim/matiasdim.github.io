@@ -1,0 +1,129 @@
+{%- assign cv = site.data.cv -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ cv.name }} – CV</title>
+<meta name="author" content="{{ cv.name }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 0.55in 0.6in; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0 auto; max-width: 8.5in; padding: 0;
+    font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.6pt; line-height: 1.42; color: #1a1d24;
+  }
+  @media screen { body { padding: 0.6in; background: #fff; } }
+  a { color: #0a4fd1; text-decoration: none; }
+  h1 { font-size: 22pt; font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
+  .role { font-size: 11.5pt; font-weight: 600; color: #0a4fd1; margin: 3pt 0 6pt; }
+  .contact { color: #4a5060; font-size: 9pt; }
+  .contact span + span::before { content: " · "; color: #a0a6b4; }
+  h2 {
+    font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .09em;
+    color: #0a4fd1; margin: 13pt 0 5pt; padding-bottom: 3pt; border-bottom: 1px solid #dfe3ea;
+  }
+  p { margin: 0 0 4pt; }
+  .job { margin-bottom: 8pt; break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .job-title { font-weight: 600; font-size: 10.2pt; }
+  .job-title .company { font-weight: 700; }
+  .dates { color: #4a5060; font-size: 9pt; white-space: nowrap; }
+  .sub { color: #4a5060; font-size: 9pt; margin: 1pt 0 2pt; }
+  ul { margin: 2pt 0 0; padding-left: 13pt; }
+  li { margin: 0 0 1.5pt; }
+  .skills { display: grid; grid-template-columns: 1.55in 1fr; gap: 2pt 10pt; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24pt; }
+  .two .job:last-child, .two ul:last-child { margin-bottom: 0; }
+  h2 { margin-top: 11pt; }
+</style>
+</head>
+<body>
+<header>
+  <h1>{{ cv.name }}</h1>
+  <p class="role">{{ cv.role | replace: "&", "and" }}</p>
+  <p class="contact">
+    <span>{{ cv.location }}</span>
+    <span><a href="mailto:{{ cv.email }}">{{ cv.email }}</a></span>
+    <span><a href="{{ cv.linkedin }}">{{ cv.linkedin | remove: "https://" }}</a></span>
+    <span><a href="{{ cv.github }}">{{ cv.github | remove: "https://" }}</a></span>
+    <span><a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a></span>
+  </p>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>{{ cv.summary }}</p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  {%- for job in cv.experience -%}
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">{{ job.role }} – <span class="company">{{ job.company }}</span>{% if job.company_note %} ({{ job.company_note }}){% endif %}</div>
+      <div class="dates">{{ job.period }}</div>
+    </div>
+    <p class="sub">{{ job.location }}{% if job.via %} · Staff augmentation via {{ job.via }}{% endif %}</p>
+    <ul>{% for b in job.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+  </div>
+  {%- endfor -%}
+</section>
+
+<section>
+  <h2>Personal Projects</h2>
+  {%- for p in cv.projects -%}
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title"><span class="company">{{ p.name }}</span> – Independent iOS App</div>
+      <div class="dates">{{ p.status }}</div>
+    </div>
+    <p class="sub"><a href="{{ p.url }}">{{ p.url | remove: "https://" }}</a></p>
+    <ul>
+      <li>{{ p.description }}</li>
+      {%- for h in p.highlights %}<li>{{ h }}.</li>{% endfor -%}
+    </ul>
+  </div>
+  {%- endfor -%}
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    {%- for s in cv.skills -%}
+    <dt>{{ s.group }}</dt><dd>{{ s.items | join: ", " }}</dd>
+    {%- endfor -%}
+  </dl>
+</section>
+
+<section>
+  <h2>AI-Assisted Development</h2>
+  <ul>{% for i in cv.ai_workflow %}<li>{{ i }}</li>{% endfor %}</ul>
+</section>
+
+<div class="two">
+  <section>
+    <h2>Education</h2>
+    {%- for e in cv.education -%}
+    <div class="job">
+      <div class="job-title">{{ e.degree }}</div>
+      <p class="sub">{{ e.school }}, {{ e.place }} · {{ e.period }}</p>
+      {%- if e.notes -%}<ul>{% for n in e.notes %}<li>{{ n | strip_html }}</li>{% endfor %}</ul>{%- endif -%}
+    </div>
+    {%- endfor -%}
+  </section>
+  <section>
+    <h2>Languages</h2>
+    <ul>{% for l in cv.languages %}<li><strong>{{ l.name }}:</strong> {{ l.level }}</li>{% endfor %}</ul>
+  </section>
+</div>
+</body>
+</html>

@@ -27,5 +27,6 @@ plugins:
   - jekyll-sitemap
 permalink: /:year/:month/:day/:title.html
 exclude:
+  - scripts
   - README.md
   - "assets/images/jean tennis.pdf"
