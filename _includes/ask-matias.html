@@ -1,0 +1,77 @@
+{%- comment -%}
+  "Ask about Matías": an AI Connect chat that answers with the visitor's own AI
+  (AI Wallet) and reads only the CV data in _data/cv.yml through four tools.
+  No MCP server: the tools live in this page, as the AI Connect docs show for static sites.
+  The loader (~4 KB) draws the button and loads the full script only when the visitor reaches for it.
+{%- endcomment -%}
+{%- assign aic_version = "0.1.24" -%}
+<aiconnect-chat id="ask-matias" variant="popup"
+  data-elements-src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@{{ aic_version }}/dist/aiconnect-elements.js"
+  launcher-label="Ask about Matías"
+  heading="Ask about Matías"
+  intro="Ask about Matías's experience, projects and skills. Your own AI answers, using only the data on this site."
+  placeholder="Ask about Matías's experience"
+  suggestions='["What did Matías build at American Express?", "Has he led teams?", "What apps has he shipped on his own?", "Is he a fit for a Senior iOS role?"]'
+  tool-labels='{"get_profile": "Reading the profile", "get_experience": "Reading the experience", "get_projects": "Reading the projects", "get_skills": "Reading the skills"}'
+  system="You answer questions from recruiters and engineering leads about Matías Gil-Echavarría, a Senior iOS Engineer. Always call the tools before you answer and use only what they return. Never invent employers, dates, numbers or technologies. If the data does not cover a question, say so and suggest contacting Matías at the email the profile tool gives. Keep answers short and factual, and answer in the language of the question."
+  credit></aiconnect-chat>
+
+<script>
+  (function () {
+    var CV = {{ site.data.cv | jsonify }};
+
+    function strip(html) { return String(html).replace(/<[^>]*>/g, ''); }
+
+    var data = {
+      get_profile: function () {
+        return {
+          name: CV.name, role: CV.role, location: CV.location, email: CV.email,
+          linkedin: CV.linkedin, github: CV.github, website: {{ site.url | jsonify }},
+          summary: CV.summary, highlights: CV.highlights, languages: CV.languages,
+          education: (CV.education || []).map(function (e) {
+            return { degree: e.degree, school: e.school, place: e.place, period: e.period, notes: (e.notes || []).map(strip) };
+          })
+        };
+      },
+      get_experience: function (args) {
+        var jobs = CV.experience || [];
+        var q = args && args.company ? String(args.company).toLowerCase() : '';
+        if (q) {
+          jobs = jobs.filter(function (j) {
+            return (j.company + ' ' + (j.via || '')).toLowerCase().indexOf(q) !== -1;
+          });
+        }
+        return { jobs: jobs, leadership: CV.leadership };
+      },
+      get_projects: function () { return { projects: CV.projects }; },
+      get_skills: function () { return { skills: CV.skills, ai_assisted_development: CV.ai_workflow }; }
+    };
+
+    // The loader watches the open attribute: setting it loads the full script and opens the chat.
+    window.openAskMatias = function () {
+      document.getElementById('ask-matias').setAttribute('open', '');
+    };
+
+    var noArgs = { type: 'object', properties: {} };
+
+    document.getElementById('ask-matias').tools = {
+      listTools: async function () {
+        return [
+          { name: 'get_profile', description: "Matías's role, location, contact links, summary, highlights, languages and education.", inputSchema: noArgs },
+          {
+            name: 'get_experience',
+            description: "Matías's jobs with role, company, staff augmentation employer, dates and what he did, plus his leadership experience. Pass a company to get only that job.",
+            inputSchema: { type: 'object', properties: { company: { type: 'string', description: 'Optional company name, such as American Express or Backbase' } } }
+          },
+          { name: 'get_projects', description: 'Apps Matías designed, built and shipped on his own, with links and status.', inputSchema: noArgs },
+          { name: 'get_skills', description: "Matías's skills by group and how he uses AI-assisted development.", inputSchema: noArgs }
+        ];
+      },
+      callTool: async function (name, args) {
+        if (!data[name]) throw new Error('Unknown tool ' + name);
+        return JSON.stringify(data[name](args || {}));
+      }
+    };
+  })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@{{ aic_version }}/dist/aiconnect-loader.js" defer></script>
