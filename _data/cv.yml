@@ -14,8 +14,8 @@ summary: >-
   teams, overseeing feature development and keeping high quality standards. Background
   in backend (Ruby on Rails) from earlier in my career. I build maintainable, scalable
   systems and collaborate closely with product, design, QA and backend. Today I also work
-  with AI-assisted development: GitHub Copilot day to day, and agentic coding with
-  Claude Code, parallel agents and custom skills in my personal projects, while keeping
+  with agentic coding: GitHub Copilot's agent mode at work, and Claude Code with
+  parallel agents and custom skills in my personal projects, while keeping
   ownership of architecture, code quality and delivery.
 
 highlights:
@@ -120,7 +120,7 @@ skills:
     items: ["GitHub Copilot", "Claude Code", "Agentic coding", "Parallel AI agents", "Custom AI skills", "Prompt & context engineering"]
 
 ai_workflow:
-  - "Daily AI pair-programming at work with GitHub Copilot, within enterprise standards and code review."
+  - "At work, agentic coding with GitHub Copilot's agent mode, driven by custom skills, from implementation to pushing and reviewing PRs, within enterprise standards."
   - "In personal projects, agentic coding with Claude Code: parallel agents on separate features and custom skills to reuse my own workflows."
   - "Shipped a production app with an AI-first workflow, from idea to App Store release."
   - "Careful review, testing and steering of AI-generated code."
