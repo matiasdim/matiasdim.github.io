@@ -2,8 +2,8 @@
 layout: post
 title: "Open-Closed Principle"
 date: 2025-05-13
-tags: [SOLID, OOP, Swift, srp]
-author: "Matias Gil"
+tags: [SOLID, OOP, Swift]
+published: false
 ---
 
 ##### [Back to main SOLID blog post](/2025/05/12/SOLID-Principles-of-Object-Oriented-Programming.html)

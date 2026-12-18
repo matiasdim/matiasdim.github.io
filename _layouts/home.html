@@ -4,10 +4,13 @@ layout: default
 {%- assign cv = site.data.cv -%}
 <section class="hero">
   <div class="container hero-inner">
-    <img class="avatar" src="{{ cv.photo | relative_url }}" alt="{{ cv.name }}" width="168" height="168">
+    <picture>
+      <source srcset="{{ '/assets/images/profile-320.webp' | relative_url }}" type="image/webp">
+      <img class="avatar" src="{{ '/assets/images/profile-320.jpg' | relative_url }}" alt="{{ cv.name }}" width="168" height="168">
+    </picture>
     <div>
       <p class="eyebrow"><span class="dot"></span>{{ cv.location }}</p>
-      <h1>{{ cv.name }}</h1>
+      <h1>{{ cv.name | replace: "-", "&#8209;" }}</h1>
       <p class="hero-role">{{ cv.role }}</p>
       <p class="lead">{{ cv.tagline }}</p>
       {%- include contact-buttons.html -%}
@@ -38,7 +41,7 @@ layout: default
 <section class="container section">
   <div class="section-head">
     <h2>Recent experience</h2>
-    <a class="more" href="{{ '/about.html' | relative_url }}">Full experience →</a>
+    <a class="more" href="{{ '/about' | relative_url }}">Full experience →</a>
   </div>
   <div class="cards cards-2">
     {%- for job in cv.experience limit: 2 -%}
@@ -67,9 +70,25 @@ layout: default
 <section class="container section">
   <div class="section-head">
     <h2>Writing</h2>
-    <a class="more" href="{{ '/blog.html' | relative_url }}">All posts →</a>
+    <a class="more" href="{{ '/blog' | relative_url }}">All posts →</a>
   </div>
   {%- if content != "" -%}<div class="prose intro">{{ content }}</div>{%- endif -%}
   {%- assign latest = site.posts | slice: 0, 4 -%}
   {%- include post-list.html posts=latest -%}
 </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ cv.name | jsonify }},
+    "jobTitle": "Senior iOS Engineer and Team Lead",
+    "url": {{ "/" | absolute_url | jsonify }},
+    "image": {{ cv.photo | absolute_url | jsonify }},
+    "address": { "@type": "PostalAddress", "addressCountry": "CO" },
+    "sameAs": [{{ cv.linkedin | jsonify }}, {{ cv.github | jsonify }}]
+  }
+}
+</script>

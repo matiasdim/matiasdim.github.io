@@ -62,6 +62,18 @@ p { margin: 0 0 1em; }
 .meta { color: var(--muted); font-size: .9rem; margin: 0 0 .4em; }
 .lead { font-size: 1.15rem; color: var(--muted); }
 
+/* ---------- A11y ---------- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 16px; top: -48px; z-index: 100;
+  background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 /* ---------- Header / footer ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 10;
@@ -183,10 +195,15 @@ p { margin: 0 0 1em; }
 .app-cta { align-self: flex-start; margin-top: auto; }
 .status {
   display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 600;
-  text-transform: uppercase; letter-spacing: .06em; color: #16a34a;
+  text-transform: uppercase; letter-spacing: .06em; color: #15803d;
 }
 .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.status-soon { color: #d97706; }
+.status-soon { color: #b45309; }
+@media (prefers-color-scheme: dark) {
+  .status { color: #4ade80; }
+  .status-soon { color: #fbbf24; }
+  .btn-primary, .btn-primary:hover, .skip-link { color: #0c0d10; }
+}
 .cards-2 { grid-template-columns: repeat(2, 1fr); }
 
 /* ---------- Post list ---------- */
@@ -297,5 +314,4 @@ div.highlight { margin: 1.5em 0; }
   .nav-links { gap: 16px; }
   .post-card { grid-template-columns: 1fr; gap: 2px; }
   .post-card .tags { margin-top: 6px; }
-  .btn-ghost { display: none; }
 }

@@ -3,9 +3,12 @@ layout: default
 ---
 {%- assign cv = site.data.cv -%}
 <section class="container about-head">
-  <img class="avatar avatar-sm" src="{{ cv.photo | relative_url }}" alt="{{ cv.name }}" width="112" height="112">
+  <picture>
+      <source srcset="{{ '/assets/images/profile-320.webp' | relative_url }}" type="image/webp">
+      <img class="avatar avatar-sm" src="{{ '/assets/images/profile-320.jpg' | relative_url }}" alt="{{ cv.name }}" width="112" height="112">
+    </picture>
   <div>
-    <h1>{{ cv.name }}</h1>
+    <h1>{{ cv.name | replace: "-", "&#8209;" }}</h1>
     <p class="hero-role">{{ cv.role }} · {{ cv.location }}</p>
     {%- include contact-buttons.html -%}
   </div>

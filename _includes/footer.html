@@ -3,8 +3,8 @@
   <div class="container footer-inner">
     <p>© {{ site.time | date: '%Y' }} {{ cv.name }}</p>
     <div class="footer-links">
-      <a href="{{ cv.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="{{ cv.github }}" target="_blank" rel="noopener">GitHub</a>
+      <a href="{{ cv.linkedin }}" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      <a href="{{ cv.github }}" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
       <a href="mailto:{{ cv.email }}">Email</a>
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
     </div>

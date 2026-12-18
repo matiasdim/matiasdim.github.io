@@ -2,8 +2,8 @@
 layout: post
 title: "Single Responsibility Principle"
 date: 2025-05-13
-tags: [SOLID, OOP, Swift, srp]
-author: "Matias Gil"
+description: "What the Single Responsibility Principle means, how to spot a violation in Swift code, and how to refactor it."
+tags: [SOLID, Swift, Architecture]
 ---
 
 ##### [Back to main SOLID blog post](/2025/05/12/SOLID-Principles-of-Object-Oriented-Programming.html)

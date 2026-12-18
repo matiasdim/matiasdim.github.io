@@ -1,6 +1,6 @@
 title: "Matías Gil-Echavarría"
-tagline: "Senior iOS Engineer & Team Lead"
-description: "Senior iOS Engineer & Team Lead with 13+ years building iOS apps. Experience at American Express, Backbase and Cvent. Writing about Swift, architecture and AI-assisted development."
+tagline: "Senior iOS Engineer and Team Lead"
+description: "Senior iOS Engineer and Team Lead with 13+ years building iOS apps. Experience at American Express, Backbase and Cvent. Writing about Swift and iOS architecture."
 url: "https://matiasgil.dev"
 lang: en
 author:
@@ -15,7 +15,7 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /assets/images/profile.jpg
+      image: /assets/images/og-image.png
   - scope:
       path: ""
       type: posts
@@ -24,6 +24,7 @@ defaults:
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
 permalink: /:year/:month/:day/:title.html
 exclude:
   - README.md
