@@ -115,7 +115,7 @@ skills:
   - group: "Practices"
     items: ["TDD", "CI/CD", "Clean Architecture", "Design Patterns", "REST", "Clean Code"]
   - group: "Testing & Tools"
-    items: ["XCTest", "Git", "Xcode", "Figma", "Jira"]
+    items: ["XCTest", "Swift Testing", "Git", "Xcode", "Figma", "Jira"]
   - group: "AI-Assisted Development"
     items: ["GitHub Copilot", "Claude Code", "Agentic coding", "Parallel AI agents", "Custom AI skills", "Prompt & context engineering"]
 
